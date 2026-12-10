@@ -1,58 +1,136 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ku">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251b">
 <title>Minecraft Bedrock Mods Hub</title>
+<link rel="manifest" href="manifest.json">
 <style>
-body {
-  background:#101820;
-  color:white;
-  font-family:Arial;
-  text-align:center;
-  margin:0;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101820;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-header {
-  background:#168b42;
-  padding:25px;
+header{
+ background:#168b42;
+ padding:22px 15px;
+ text-align:center;
 }
-h1 {margin:0;}
-.container {padding:20px;}
-.mod {
-  background:#263746;
-  padding:20px;
-  margin:15px auto;
-  border-radius:15px;
-  max-width:400px;
+header h1{font-size:25px;margin:5px}
+header p{margin:8px}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ padding:15px;
+ background:#172b20;
 }
-a {
-  display:inline-block;
-  background:#20b95b;
-  color:white;
-  padding:12px 25px;
-  border-radius:8px;
-  text-decoration:none;
+nav a{color:white;text-decoration:none}
+.container{padding:18px;max-width:750px;margin:auto}
+.hero{
+ background:#203c2b;
+ padding:25px 15px;
+ border-radius:15px;
+ text-align:center;
+ margin-bottom:20px;
 }
+.hero h2{color:#62e58b}
+input{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:0;
+ margin:10px 0;
+ font-size:16px;
+}
+.card{
+ background:#1d2d24;
+ border-radius:13px;
+ padding:17px;
+ margin:15px 0;
+}
+.card h3{color:#62e58b}
+button{
+ background:#168b42;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:12px 20px;
+ font-size:16px;
+ cursor:pointer;
+}
+footer{
+ background:#172b20;
+ text-align:center;
+ padding:22px;
+ margin-top:30px;
+}
+.small{color:#b7c8bb;font-size:14px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>⛏ Minecraft Bedrock Mods Hub</h1>
-<p>Best Minecraft Bedrock Mods</p>
+<h1>⛏ Minecraft Bedrock</h1>
+<p>MODS HUB</p>
+<p>Best Mods For Minecraft Bedrock</p>
 </header>
-<div class="container">
-<h2>Latest Mods</h2>
 
-<div class="mod">
-<h3>Welcome to my Mods Hub!</h3>
-<p>New Minecraft mods coming soon.</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#mods">Mods</a>
+<a href="#about">About</a>
+</nav>
+
+<div class="container" id="home">
+
+<div class="hero">
+<h2>Welcome to Mods Hub!</h2>
+<p>Find your favorite Minecraft Bedrock Mods.</p>
+</div>
+
+<h2>🔍 Search Mods</h2>
+<input id="search" placeholder="Search for a mod..." oninput="searchMods()">
+
+<h2 id="mods">🎮 Latest Mods</h2>
+
+<div id="modList">
+<div class="card">
+<h3>Coming Soon</h3>
+<p>New Minecraft Bedrock mods will be published here.</p>
+<p class="small">Minecraft Bedrock Mods Hub</p>
+</div>
+</div>
+
+<div id="about" class="card">
+<h3>About Us</h3>
+<p>Welcome to Minecraft Bedrock Mods Hub.</p>
+<p>Discover and download Minecraft Bedrock addons and mods.</p>
 </div>
 
 </div>
+
 <footer>
-<p>© 2026 Minecraft Bedrock Mods Hub</p>
+<p>⛏ Minecraft Bedrock Mods Hub</p>
+<p class="small">Made for Minecraft Bedrock players</p>
 </footer>
+
+<script>
+function searchMods(){
+ const value=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+  if(card.querySelector("h3")){
+   card.style.display=
+   card.innerText.toLowerCase().includes(value)?"block":"none";
+  }
+ });
+}
+</script>
 </body>
 </html>
+
+HTML
 
