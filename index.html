@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#168b42">
 <title>Minecraft Bedrock Mods Hub</title>
 <link rel="manifest" href="./manifest.json">
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif}
@@ -25,29 +24,24 @@ footer{text-align:center;background:#172b20;padding:22px;margin-top:30px}
 .small{color:#b7c8bb}
 </style>
 </head>
-
 <body>
 <header>
 <h1>⛏ Minecraft Bedrock</h1>
 <p>MODS HUB</p>
 <p>Best Mods For Minecraft Bedrock</p>
 </header>
-
 <nav>
 <a href="#home">Home</a>
 <a href="#mods">Mods</a>
 <a href="#about">About</a>
 </nav>
-
 <div class="container" id="home">
 <div class="hero">
 <h2>Welcome to Mods Hub!</h2>
 <p>Find your favorite Minecraft Bedrock Mods.</p>
 </div>
-
 <h2>🔍 Search Mods</h2>
 <input id="search" placeholder="Search for a mod..." oninput="searchMods()">
-
 <h2 id="mods">🎮 Latest Mods</h2>
 
 <div class="card">
@@ -75,18 +69,16 @@ footer{text-align:center;background:#172b20;padding:22px;margin-top:30px}
 <p>Discover and download Minecraft Bedrock addons and mods.</p>
 </div>
 </div>
-
 <footer>
 <p>⛏ Minecraft Bedrock Mods Hub</p>
 <p class="small">Made for Minecraft Bedrock players</p>
 </footer>
-
 <script>
 function searchMods(){
- const value=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll("#mods ~ .card").forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
- });
+const value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#mods ~ .card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+});
 }
 </script>
 </body>
