@@ -35,14 +35,19 @@ footer{text-align:center;background:#172b20;padding:22px;margin-top:30px}
 <a href="#mods">Mods</a>
 <a href="#about">About</a>
 </nav>
-<div class="container" id="home">
+
+<main class="container" id="home">
 <div class="hero">
 <h2>Welcome to Mods Hub!</h2>
 <p>Find your favorite Minecraft Bedrock Mods.</p>
 </div>
+
 <h2>🔍 Search Mods</h2>
-<input id="search" placeholder="Search for a mod..." oninput="searchMods()">
+<input id="search" placeholder="Search for a mod...">
+
 <h2 id="mods">🎮 Latest Mods</h2>
+
+<section id="mod-list">
 
 <div class="card">
 <img src="./venom.png" alt="Venominus Bloodbath">
@@ -63,23 +68,30 @@ footer{text-align:center;background:#172b20;padding:22px;margin-top:30px}
 <a class="download" href="./OUTLINER%20TEXTURE%20PACK%20BETA%20BY%20ITS%20J%20MC1288.mcpack" download>⬇️ Download Texture Pack</a>
 </div>
 
+</section>
+
 <div id="about" class="card">
 <h3>About Us</h3>
 <p>Welcome to Minecraft Bedrock Mods Hub.</p>
 <p>Discover and download Minecraft Bedrock addons and mods.</p>
 </div>
-</div>
+</main>
+
 <footer>
 <p>⛏ Minecraft Bedrock Mods Hub</p>
 <p class="small">Made for Minecraft Bedrock players</p>
 </footer>
+
 <script>
-function searchMods(){
-const value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll("#mods ~ .card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+const search = document.getElementById("search");
+const cards = document.querySelectorAll("#mod-list .card");
+
+search.addEventListener("input", function(){
+const value = search.value.toLowerCase();
+cards.forEach(card => {
+card.style.display = card.innerText.toLowerCase().includes(value) ? "block" : "none";
 });
-}
+});
 </script>
 </body>
 </html>
